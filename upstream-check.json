@@ -1,0 +1,42 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "commit": "f7c94ead8e854bbbda427bf4d1238d3a6074a66a",
+  "checks": [
+    {
+      "file": "Erdos216Lean/G4.lean",
+      "drop_imports": [
+        "Erdos216Lean.Defs",
+        "Erdos216Lean.FCApi"
+      ],
+      "add_imports": [
+        "FormalConjectures.ErdosProblems.«216»"
+      ],
+      "append": [
+        "example : type_of% @Erdos216.erdos_216.variants.g4 := @Erdos216.erdos_216_variants_g4_proof",
+        "#print axioms Erdos216.erdos_216_variants_g4_proof"
+      ],
+      "axioms_of": [
+        "Erdos216.erdos_216_variants_g4_proof"
+      ]
+    },
+    {
+      "file": "Erdos216Lean/Horton.lean",
+      "drop_imports": [
+        "Erdos216Lean.Defs"
+      ],
+      "add_imports": [
+        "FormalConjectures.ErdosProblems.«216»"
+      ],
+      "append": [
+        "example : type_of% @Erdos216.erdos_216.variants.horton := @Erdos216.Horton.erdos_216_variants_horton_proof",
+        "example : type_of% @Erdos216.erdos_216 := @Erdos216.Horton.erdos_216_proof",
+        "#print axioms Erdos216.Horton.erdos_216_variants_horton_proof",
+        "#print axioms Erdos216.Horton.erdos_216_proof"
+      ],
+      "axioms_of": [
+        "Erdos216.Horton.erdos_216_variants_horton_proof",
+        "Erdos216.Horton.erdos_216_proof"
+      ]
+    }
+  ]
+}

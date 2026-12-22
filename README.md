@@ -1,0 +1,79 @@
+# Erdős Problem 216 in Lean: Horton sets and g(4) = 5
+
+
+Lean 4 proofs of three statements of
+[Erdős Problem 216](https://www.erdosproblems.com/216) as stated in
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjectures/ErdosProblems/216.lean)
+(commit `f7c94ead`):
+
+| formal-conjectures declaration | statement | proof here |
+|---|---|---|
+| `Erdos216.erdos_216` | `¬ ((∀ k ≥ 3, (cardSet k).Nonempty))` | `Erdos216.Horton.erdos_216_proof` (`Erdos216Lean/Horton.lean`) |
+| `Erdos216.erdos_216.variants.horton` | `∀ n ≥ 7, cardSet n = ∅` | `Erdos216.Horton.erdos_216_variants_horton_proof` (`Erdos216Lean/Horton.lean`) |
+| `Erdos216.erdos_216.variants.g4` | `(cardSet 4).Nonempty ∧ g 4 = 5` | `Erdos216.erdos_216_variants_g4_proof` (`Erdos216Lean/G4.lean`) |
+
+`cardSet k` is the set of `N` such that every `N` points of `ℝ²`, no three collinear, contain an
+empty convex `k`-gon, and `g k = sInf (cardSet k)`.
+
+The Horton part follows Horton, *Sets with no empty convex 7-gons*, Canad. Math. Bull. 26 (1983)
+482-484, in the exposition of Matoušek, *Lectures on Discrete Geometry*, §3.2. The result is
+classical; what is new here is the Lean proof. We found no earlier formal proof of Horton's
+theorem: the Lean formalization of the empty hexagon number
+([EmptyHexagonLean](https://github.com/bsubercaseaux/EmptyHexagonLean), ITP 2024) lists it as
+future work. The `g(4) = 5` part proves Esther Klein's observation by a kernel-checked finite
+check (`decide +kernel`) over orientation sign patterns of five points.
+
+## Layout
+
+- `Challenge.lean`: definitions copied verbatim from formal-conjectures and the three
+  statements (with `sorry`).
+- `Solution.lean`: the same three statements, proved.
+- `Erdos216Lean/Defs.lean`: the same definitions as `Challenge.lean`;
+  `Erdos216Lean/FCApi.lean`: one lemma copied from formal-conjectures;
+  `Erdos216Lean/G4.lean`, `Erdos216Lean/Horton.lean`: the proofs.
+- `comparator.json`, `formalization.yaml`, `upstream-check.json`.
+
+## Build and check
+
+Requirements: [elan](https://github.com/leanprover/elan) (the toolchain is pinned in
+`lean-toolchain`: Lean v4.36.0, Mathlib v4.36.0), Python 3, and `bwrap` for Comparator.
+
+```sh
+lake exe cache get
+lake build
+python3 scripts/check-lean-sources.py     # module headers, <= 10,000 lines per file
+./scripts/verify-comparator.sh            # Solution proves exactly the Challenge statements
+ruby scripts/validate-formalization.rb    # formalization.yaml (needs Ruby)
+```
+
+Check against formal-conjectures (statement match and axioms):
+
+```sh
+git clone https://github.com/google-deepmind/formal-conjectures fc
+git -C fc checkout f7c94ead8e854bbbda427bf4d1238d3a6074a66a
+(cd fc && lake exe cache get && lake build FormalConjectures.ErdosProblems.«216»)
+python3 scripts/check_upstream.py fc
+```
+
+`check_upstream.py` compiles each proof module inside the formal-conjectures checkout with this
+repository's statement copies replaced by the upstream file, and checks
+`example : type_of% @<upstream declaration> := @<our proof>` and `#print axioms`.
+
+## Verification output
+
+See `VERIFICATION.md` (axioms: `propext`, `Classical.choice`, `Quot.sound` only).
+
+## AI use
+
+All Lean code in this repository was written by Claude Opus 5.5 agents in Claude Code. A
+deterministic gate (compile, forbidden-token scan, `#print axioms`, statement match against
+formal-conjectures) accepted each file; no model judged its own output. Jingze Liu reviewed the
+statements and the verification output and is responsible for this repository. Details are in
+`formalization.yaml`.
+
+## Licence
+
+Apache-2.0. The copied definitions and statements are from formal-conjectures
+(Apache-2.0, The Formal Conjectures Authors).
+
+To submit to Palomar, use the [submission form](https://submit.palomar-registry.org/).

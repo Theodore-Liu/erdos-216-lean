@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 216: Horton sets have no empty convex heptagon, and g(4) = 5"
+  description: >-
+    Erdős Problem 216 asks whether, for every k, some number g(k) of points in the plane in
+    general position always contains an empty convex k-gon (k points in convex position with
+    no point of the set inside their convex hull). This formalization proves Horton's theorem
+    (1983): for every n there are n points in general position with no empty convex 7-gon, so
+    g(k) does not exist for k >= 7 and the answer to the problem is negative. It also proves
+    g(4) = 5 (Esther Klein's observation). The statements are verbatim copies of
+    erdos_216, erdos_216.variants.horton and erdos_216.variants.g4 in formal-conjectures.
+  authors:
+    - "Jingze Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jingze Liu"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D10"]
+
+sources:
+  - title: "Sets with no empty convex 7-gons"
+    authors:
+      - "J. D. Horton"
+    id: "doi:10.4153/CMB-1983-077-8"
+    type: "article"
+    location: "Canadian Mathematical Bulletin 26 (1983), 482-484"
+    relationship: "formalizes"
+    note: >-
+      The Horton construction (split by x-order into even and odd positions, odd part placed
+      high above the even part) and the cup/cap argument are formalized for
+      erdos_216.variants.horton; erdos_216 follows from it in one line.
+    author_endorsement: "not-contacted"
+  - title: "Lectures on Discrete Geometry, Section 3.2"
+    authors:
+      - "J. Matoušek"
+    id: "doi:10.1007/978-1-4613-0039-7"
+    type: "book"
+    location: "Graduate Texts in Mathematics 212, Springer, 2002"
+    relationship: "adapts"
+    note: "Textbook exposition of Horton's construction that the proof plan follows."
+    author_endorsement: "n/a"
+  - title: "A combinatorial problem in geometry"
+    authors:
+      - "P. Erdős"
+      - "G. Szekeres"
+    id: "http://www.numdam.org/item/CM_1935__2__463_0/"
+    type: "article"
+    location: "Compositio Mathematica 2 (1935), 463-470"
+    relationship: "background"
+    note: >-
+      Records Esther Klein's observation behind g(4) = 5. Our proof of g(4) = 5 is a separate
+      argument: a finite check over the orientation sign patterns of five labelled points
+      (kernel-checked with `decide +kernel`) plus an explicit 4-point lower-bound example.
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #216"
+    authors:
+      - "T. F. Bloom"
+    id: "https://www.erdosproblems.com/216"
+    type: "web post"
+    relationship: "background"
+    note: "Problem statement and history (status: disproved, by Horton 1983)."
+    author_endorsement: "n/a"
+  - title: "formal-conjectures: FormalConjectures/ErdosProblems/216.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjectures/ErdosProblems/216.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      Source of the formal statements and definitions, copied verbatim into Challenge.lean
+      (Apache-2.0).
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/bsubercaseaux/EmptyHexagonLean"
+    relationship: "independent"
+    note: >-
+      Lean formalization of the empty hexagon number h(6) = 30 (Subercaseaux, Nawrocki,
+      Gallicchio, Codel, Carneiro, Heule; ITP 2024). Its paper names Horton's theorem as future
+      work. No code is shared.
+
+status:
+  scope: >-
+    Proves exactly the three formal-conjectures statements erdos_216 (not every g(k) exists),
+    erdos_216.variants.horton (cardSet n is empty for n >= 7) and erdos_216.variants.g4
+    ((cardSet 4).Nonempty and g 4 = 5). g(5) = 10 and g(6) = 30 are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agents (Claude Opus 5.5) wrote all Lean code in this repository.
+        A deterministic gate script accepted each proof file only if `lake env lean`
+        returned 0 against formal-conjectures commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a, the file contained no sorry,
+        admit, native_decide, axiom or meta-programming, `#print axioms` was a subset of
+        propext, Classical.choice and Quot.sound, and
+        `example : type_of% <formal-conjectures statement> := <our proof>` elaborated.
+        An orchestrating Claude Code session re-ran the gate independently.
+      cost:
+        wall_time: "about one day of agent sessions (2026-12-22)"
+        spend_usd: "subscription-based (Claude Max); not tracked per project"
+        hardware: "local machine (WSL2 on Windows, CPU only)"
+      prompting_notes: >-
+        Agents were given the formal-conjectures statements and the informal sources (Horton 1983, Matoušek Section 3.2). For the Horton theorem a blueprint agent split the proof into lemma nodes with `sorry` bodies; worker agents proved one node at a time; the orchestrating session merged nodes that passed the gate.
+  spend_usd: "subscription-based (Claude Max); not tracked per project"
+  notes: >-
+    Human role: Jingze Liu chose to submit, audited the Challenge statements against formal-conjectures and the verification output, and is responsible for the submission. No human wrote Lean code.
+
+fidelity:
+  divergences: >-
+    None known. The definitions and statements in Challenge.lean are verbatim copies of
+    formal-conjectures at commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a; scripts/check_upstream.py compiles the proofs
+    against that commit and checks the statements with type_of%. As upstream, g k is the
+    infimum in ℕ, with sInf ∅ = 0.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Jingze Liu (statement audit before submission)"
+  notes: >-
+    Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
+    mathematical argument was not reviewed by an independent human expert.
+
+alignment:
+  namespace: "Erdos216"
+  statements:
+    - source: "Erdős Problem 216 (formal-conjectures erdos_216)"
+      lean: "Erdos216.erdos_216"
+      module: "Solution"
+      status: "proved"
+      note: "Negative answer: some g(k) does not exist (k = 7)."
+    - source: "Horton 1983, main theorem (formal-conjectures erdos_216.variants.horton)"
+      lean: "Erdos216.erdos_216.variants.horton"
+      module: "Solution"
+      status: "proved"
+      note: "For n >= 7, no N forces an empty convex n-gon among N points in general position."
+    - source: "Klein / Erdős, g(4) = 5 (formal-conjectures erdos_216.variants.g4)"
+      lean: "Erdos216.erdos_216.variants.g4"
+      module: "Solution"
+      status: "proved"
+      note: "5 points in general position always contain an empty convex quadrilateral; 4 need not."
+
+acknowledgements: >-
+  Mathlib; formal-conjectures (statements and definitions, Apache-2.0); Lean's Comparator.
