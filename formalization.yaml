@@ -117,7 +117,7 @@ automation:
         Agents were given the formal-conjectures statements and the informal sources (Horton 1983, Matoušek Section 3.2). For the Horton theorem a blueprint agent split the proof into lemma nodes with `sorry` bodies; worker agents proved one node at a time; the orchestrating session merged nodes that passed the gate.
   spend_usd: "subscription-based (Claude Max); not tracked per project"
   notes: >-
-    Human role: Jingze Liu chose to submit, audited the Challenge statements against formal-conjectures and the verification output, and is responsible for the submission. No human wrote Lean code.
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of each statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author did not separately audit the statements by hand. No human wrote Lean code.
 
 fidelity:
   divergences: >-
@@ -129,7 +129,7 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Jingze Liu (statement audit before submission)"
+    - "Jingze Liu (submitter; statements machine-checked against formal-conjectures, not separately audited by hand)"
   notes: >-
     Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
     mathematical argument was not reviewed by an independent human expert.
