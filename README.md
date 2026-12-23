@@ -29,6 +29,11 @@ their Lean proofs are new.
 Our proofs were developed independently; we found afterwards that others had already
 formalized these results in Lean. No code is shared.
 
+- [CollinYuanjieRen/awards](https://github.com/CollinYuanjieRen/awards/tree/b8bb4f7803f921a7970abc880291ad9372111360/submissions/jsp-000198-smallk-cyr)
+  (2026-09-16): `forces_empty_quadrilateral_iff` (`ForcesEmptyKGon 4 n ↔ 5 ≤ n`, i.e. h(4) = 5,
+  in `EmptyPentagon/SmallHoles.lean`), submitted for the Justin Sun Prize problem JSP-000198,
+  with its own definitions, not the formal-conjectures declaration; reused under MIT in
+  [competemath/tengoku](https://github.com/competemath/tengoku) (2026-11-19).
 - [IamMikeHelsel/lean-erdos-proofs](https://github.com/IamMikeHelsel/lean-erdos-proofs)
   (2026-10-18): Horton's theorem, `erdos_216.variants.horton`, and `erdos_216` in the wording of
   formal-conjectures PR #6775 before it was merged (`… ↔ False` rather than `¬ …`).
