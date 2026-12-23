@@ -90,9 +90,10 @@ See `VERIFICATION.md` (axioms: `propext`, `Classical.choice`, `Quot.sound` only)
 
 All Lean code in this repository was written by Claude Opus 5.5 agents in Claude Code. A
 deterministic gate (compile, forbidden-token scan, `#print axioms`, statement match against
-formal-conjectures) accepted each file; no model judged its own output. Jingze Liu reviewed the
-statements and the verification output and is responsible for this repository. Details are in
-`formalization.yaml`.
+formal-conjectures) accepted each file; no model judged its own output. Agreement of
+the statements with formal-conjectures was checked mechanically; Jingze Liu reviewed the proof
+repository and the verification results but did not audit the statements line by line by hand,
+and is responsible for this repository. Details are in `formalization.yaml`.
 
 ## Licence
 
