@@ -80,18 +80,44 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
+  - id: "https://github.com/IamMikeHelsel/lean-erdos-proofs"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (first public commit 2026-10-18) of Horton's theorem, of
+      erdos_216.variants.horton, and of erdos_216 in the wording of formal-conjectures PR #6775
+      before it was merged ("... <-> False" rather than "not ..."). No code is shared.
+  - id: "https://github.com/star7js/erdos-lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (2026-11-21) of Horton's theorem and of the cardSet forms of erdos_216
+      and erdos_216.variants.horton. No code is shared.
+  - id: "https://github.com/WSGMReallyAi/lean-small-problems"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (2026-11-30; also WSGMReallyAi/erdos-216-horton) of Horton's theorem,
+      cardSet_eq_empty and erdos_216. No code is shared.
+  - id: "https://github.com/GurdjieffTrader/lean-aportes"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (2026-12-18) of erdos_216.variants.g4, also by a kernel-checked check
+      over orientation sign patterns. No code is shared.
+  - id: "https://github.com/TomaszHoogendijk/lean-proofs"
+    relationship: "independent"
+    note: "Earlier Lean proof (2026-12-19) of erdos_216.variants.g4. No code is shared."
   - id: "https://github.com/bsubercaseaux/EmptyHexagonLean"
     relationship: "independent"
     note: >-
       Lean formalization of the empty hexagon number h(6) = 30 (Subercaseaux, Nawrocki,
-      Gallicchio, Codel, Carneiro, Heule; ITP 2024). Its paper names Horton's theorem as future
-      work. No code is shared.
+      Gallicchio, Codel, Carneiro, Heule; ITP 2024), with the CNF unsatisfiability checked
+      outside the Lean kernel. No code is shared.
 
 status:
   scope: >-
     Proves exactly the three formal-conjectures statements erdos_216 (not every g(k) exists),
     erdos_216.variants.horton (cardSet n is empty for n >= 7) and erdos_216.variants.g4
-    ((cardSet 4).Nonempty and g 4 = 5). g(5) = 10 and g(6) = 30 are not formalized here.
+    ((cardSet 4).Nonempty and g 4 = 5), as merged at the pinned commit. g(5) = 10 and
+    g(6) = 30 are not formalized here. These are not the first Lean proofs of these results;
+    see related_formalizations.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

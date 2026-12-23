@@ -16,12 +16,34 @@ Lean 4 proofs of three statements of
 empty convex `k`-gon, and `g k = sInf (cardSet k)`.
 
 The Horton part follows Horton, *Sets with no empty convex 7-gons*, Canad. Math. Bull. 26 (1983)
-482-484, in the exposition of Matoušek, *Lectures on Discrete Geometry*, §3.2. The result is
-classical; what is new here is the Lean proof. We found no earlier formal proof of Horton's
-theorem: the Lean formalization of the empty hexagon number
-([EmptyHexagonLean](https://github.com/bsubercaseaux/EmptyHexagonLean), ITP 2024) lists it as
-future work. The `g(4) = 5` part proves Esther Klein's observation by a kernel-checked finite
-check (`decide +kernel`) over orientation sign patterns of five points.
+482-484, in the exposition of Matoušek, *Lectures on Discrete Geometry*, §3.2. The `g(4) = 5`
+part proves Esther Klein's observation by a kernel-checked finite check (`decide +kernel`) over
+orientation sign patterns of five points.
+
+What this repository adds is narrow: proofs of all three statements exactly as merged in
+formal-conjectures, at the pinned commit `f7c94ead`, in one package. Neither the results nor
+their Lean proofs are new.
+
+## Earlier Lean work
+
+These were written independently of this repository; no code is shared.
+
+- [IamMikeHelsel/lean-erdos-proofs](https://github.com/IamMikeHelsel/lean-erdos-proofs)
+  (2026-10-18): Horton's theorem, `erdos_216.variants.horton`, and `erdos_216` in the wording of
+  formal-conjectures PR #6775 before it was merged (`… ↔ False` rather than `¬ …`).
+- [star7js/erdos-lean](https://github.com/star7js/erdos-lean) (2026-11-21): Horton's theorem
+  and the `cardSet` forms of `erdos_216` and `erdos_216.variants.horton`.
+- [WSGMReallyAi/lean-small-problems](https://github.com/WSGMReallyAi/lean-small-problems)
+  (2026-11-30; also `WSGMReallyAi/erdos-216-horton`): Horton's theorem, `cardSet_eq_empty` and
+  `erdos_216`.
+- [GurdjieffTrader/lean-aportes](https://github.com/GurdjieffTrader/lean-aportes) (2026-12-18)
+  and [TomaszHoogendijk/lean-proofs](https://github.com/TomaszHoogendijk/lean-proofs)
+  (2026-12-19): `erdos_216.variants.g4`.
+- [EmptyHexagonLean](https://github.com/bsubercaseaux/EmptyHexagonLean) (Subercaseaux et al.,
+  ITP 2024): the empty hexagon number h(6) = 30, with the CNF unsatisfiability checked outside
+  the Lean kernel; its own definitions, not those of formal-conjectures.
+
+Dates are the first public commit of the relevant proof.
 
 ## Layout
 
