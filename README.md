@@ -26,7 +26,8 @@ their Lean proofs are new.
 
 ## Earlier Lean work
 
-These were written independently of this repository; no code is shared.
+Our proofs were developed independently; we found afterwards that others had already
+formalized these results in Lean. No code is shared.
 
 - [IamMikeHelsel/lean-erdos-proofs](https://github.com/IamMikeHelsel/lean-erdos-proofs)
   (2026-10-18): Horton's theorem, `erdos_216.variants.horton`, and `erdos_216` in the wording of
