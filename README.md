@@ -17,8 +17,8 @@ empty convex `k`-gon, and `g k = sInf (cardSet k)`.
 
 The Horton part follows Horton, *Sets with no empty convex 7-gons*, Canad. Math. Bull. 26 (1983)
 482-484, in the exposition of Matoušek, *Lectures on Discrete Geometry*, §3.2. The `g(4) = 5`
-part proves Esther Klein's observation by a kernel-checked finite check (`decide +kernel`) over
-orientation sign patterns of five points.
+part (observed by Erdős; the convex, non-empty version is Esther Klein's observation) is proved by
+a kernel-checked finite check (`decide +kernel`) over orientation sign patterns of five points.
 
 What this repository adds is narrow: proofs of all three statements exactly as merged in
 formal-conjectures, at the pinned commit `f7c94ead`, in one package. Neither the results nor

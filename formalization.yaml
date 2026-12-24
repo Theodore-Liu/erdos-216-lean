@@ -9,7 +9,7 @@ project:
     no point of the set inside their convex hull). This formalization proves Horton's theorem
     (1983): for every n there are n points in general position with no empty convex 7-gon, so
     g(k) does not exist for k >= 7 and the answer to the problem is negative. It also proves
-    g(4) = 5 (Esther Klein's observation). The statements are verbatim copies of
+    g(4) = 5 (observed by Erdős). The statements are verbatim copies of
     erdos_216, erdos_216.variants.horton and erdos_216.variants.g4 in formal-conjectures.
   authors:
     - "Jingze Liu"
@@ -173,7 +173,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "For n >= 7, no N forces an empty convex n-gon among N points in general position."
-    - source: "Klein / Erdős, g(4) = 5 (formal-conjectures erdos_216.variants.g4)"
+    - source: "Erdős, g(4) = 5 (formal-conjectures erdos_216.variants.g4)"
       lean: "Erdos216.erdos_216.variants.g4"
       module: "Solution"
       status: "proved"
