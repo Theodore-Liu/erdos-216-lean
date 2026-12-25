@@ -80,6 +80,13 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
+  - id: "https://github.com/CollinYuanjieRen/awards/tree/b8bb4f7803f921a7970abc880291ad9372111360/submissions/jsp-000198-smallk-cyr"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (2026-09-16) of h(4) = 5, forces_empty_quadrilateral_iff
+      (ForcesEmptyKGon 4 n ↔ 5 ≤ n, EmptyPentagon/SmallHoles.lean), with its own definitions,
+      not the formal-conjectures declaration; reused under MIT in peilinliu66-dev/jsp-000198-lean
+      and from there in competemath/tengoku (2026-11-19). No code is shared.
   - id: "https://github.com/IamMikeHelsel/lean-erdos-proofs"
     relationship: "independent"
     note: >-
